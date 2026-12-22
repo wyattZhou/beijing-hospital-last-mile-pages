@@ -1,0 +1,146 @@
+.city-sheet { min-height:100vh; min-height:100svh; scroll-margin:0; font-variant-numeric:tabular-nums; }
+.city-sheet {
+  --city-gutter:max(5.4vw, (100vw - 1480px) / 2);
+  position:relative; isolation:isolate; display:grid; grid-template-columns:minmax(365px, .76fr) 1.24fr;
+  align-items:center; padding:clamp(42px,6vh,92px) var(--city-gutter); column-gap:3vw;
+  background:var(--paper); overflow:hidden;
+}
+.city-copy { position:relative; min-width:0; z-index:1; }
+.city-sheet h2 { font:700 clamp(29px,3vw,60px)/1.28 var(--display-font); letter-spacing:-.035em; text-wrap:balance; }
+.city-sheet h2 { margin-bottom:clamp(18px,3vh,36px); }
+#explore h2 { font-size:clamp(26px,2.5vw,51px); }
+.city-controls { display:flex; align-items:center; gap:10px; }
+.city-controls :is(button,select,input) { min-width:0; padding:8px 14px; border:1px solid #ffffff9c; background:rgba(255,255,255,.7); border-radius:32px; font-size:14px; }
+.city-controls [aria-pressed="true"] { font-weight:650; color:var(--signal); }
+.city-map { position:relative; height:88vh; height:88svh; min-height:500px; }
+.city-map svg { position:absolute; inset:-15% -35% -15% -18%; width:153%; height:130%; overflow:visible; pointer-events:none;  }
+.city-map .rail { fill:none; stroke:#c8bfb1; stroke-width:1.3; }
+.city-map .platform { fill:#c2b8aa; }
+.city-map .leaders { stroke:#988c7f; stroke-width:.9; }
+.city-map .place { font:550 12px var(--sans); fill:#776d62; letter-spacing:1px; stroke:var(--paper); stroke-width:5; paint-order:stroke; }
+.city-map .point { cursor:pointer; pointer-events:all; outline:none; }
+.city-map .point .mark { fill:var(--paper); stroke:var(--signal); stroke-width:2.5; transition:fill .25s,stroke .25s; }
+.city-map .point .focus { stroke:var(--signal); fill:none; opacity:0; stroke-width:1.5; transition:opacity .2s; }
+.city-map .point:is(.picked,:hover,:focus-visible) .focus { opacity:1; }
+.city-map .faster .mark { fill:var(--signal); }
+.city-map .missing .mark { stroke:#847d76; stroke-width:3; }
+.city-map .muted .mark { stroke:#c9c2bc; stroke-width:1; fill:#e4ded5; }
+.city-map .hidden-point { pointer-events:none; }
+.city-map .point .hit { fill:transparent; }
+.city-map .map-tag { position:absolute; color:var(--ink); font-size:14px; line-height:1.45; font-weight:630; text-align:center; width:max-content; max-width:min(300px,72%); padding:7px 14px; border-radius:26px; background:rgba(255,255,255,.92); box-shadow:0 4px 18px #63544522; pointer-events:none; transform:translate(-50%,-100%); }
+#minute-pick { display:grid; align-items:baseline; grid-template-columns:1fr auto; margin:18px 0 24px; }
+#minute-pick label { cursor:pointer; }
+#minute-pick strong { font:600 clamp(38px,4vw,68px)/1.36 var(--display-font); color:var(--signal); }
+#minute-pick output strong { color:var(--ink); }
+#walk-limit { grid-column:1/-1; accent-color:var(--signal); width:100%; margin:4px 0 0; }
+.city-search input { flex:1; width:0; }
+#campus-list { margin-top:14px; max-height:min(39vh,460px); overflow-y:auto; scrollbar-width:thin; }
+#campus-list .city-row { display:flex; justify-content:space-between; align-items:center; gap:12px; text-decoration:none; padding:10px 5px; line-height:1.5; border-bottom:1px solid var(--line); font-size:clamp(13px,1vw,16px); }
+#campus-list .city-row:hover, #campus-list [aria-current="true"] { color:var(--signal); }
+#campus-list .city-row:focus-visible { outline-offset:-2px; }
+#campus-list .city-row span:last-child { flex:none; text-align:right; }
+.city-row small { display:block; font-size:12px; color:var(--muted); }
+#campus-empty { margin:24px 0; }
+@media (max-width:880px) {
+  .city-sheet { display:flex; flex-direction:column; align-items:stretch; }
+  .city-map { min-height:0; height:74vw; margin-top:28px; }
+  .city-controls :is(button,select,input) { font-size:13px; padding:8px; }
+  .city-copy { width:100%; }
+  .city-map .map-tag { font-size:11px; }
+}
+.city-map svg {
+  -webkit-mask-image:linear-gradient(90deg, transparent 5%,#000 16%,#000 90%,transparent);
+  mask-image:linear-gradient(90deg, transparent 5%,#000 16%,#000 90%,transparent);
+}
+
+#campus-list { position:relative; }
+#explore #walk-limit { cursor:ew-resize; }
+@media (prefers-reduced-motion: reduce) {
+ .city-map .point .mark, .city-map .point .focus { transition:none; }
+}
+
+#walk-limit {
+  --filled:30%;
+  appearance:none;
+  -webkit-appearance:none;
+  border:0;
+  background:transparent;
+  height:24px;
+}
+#walk-limit::-webkit-slider-runnable-track {
+  height:5px; border-radius:4px;
+  background:linear-gradient(90deg, var(--signal) var(--filled), #d6d1ca var(--filled));
+}
+#walk-limit::-webkit-slider-thumb {
+  appearance:none; -webkit-appearance:none;
+  width:28px; height:20px; margin-top:-7.5px;
+  border:1px solid white; border-radius:20px;
+  background:var(--signal);
+  box-shadow:none;
+}
+#walk-limit::-moz-range-track { height:5px; border-radius:4px; background:#d6d1ca; }
+#walk-limit::-moz-range-progress { background:var(--signal); height:5px; border-radius:4px; }
+#walk-limit::-moz-range-thumb { width:28px; height:20px; border-radius:20px; background:white; box-shadow:0 2px 7px #46241033; border:0; }
+#campus-list .city-row {width:100%;text-align:left;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line)}
+#campus-list .city-row:is([aria-current=true],:hover) {color:var(--signal)}
+#try-campus {display:block;margin-top:1em;font-weight:600;color:var(--signal);text-decoration:none}
+#explore .city-map .map-tag {background:var(--paper);border-radius:3px;box-shadow:none;padding:3px 6px}
+#atlas .city-base {pointer-events:none;position:absolute;left:-18%;top:-15%;width:153%;height:130%;opacity:.68;
+  -webkit-mask-image:linear-gradient(90deg,transparent 5%,#000 16%,#000 90%,transparent);
+  mask-image:linear-gradient(90deg,transparent 5%,#000 16%,#000 90%,transparent)}
+#explore .city-controls :is(input,button,select){border-radius:6px;background:#ede7de;border-color:transparent}
+#explore .city-controls button[aria-pressed=true]{background:#302a29;color:var(--paper)}
+#explore .city-map .rail{stroke:#b9b2a7}
+#explore .city-map .platform{fill:#a79d91}
+#campus-list {height:min(34svh,410px)}
+@media(min-width:881px) and (max-height:760px){#campus-list{height:29svh}#minute-pick{margin:10px 0}}
+
+#atlas.filtering :is(#atlas-form,#refilter,.trip-geography),
+#atlas:not(.filtering) :is(#explore,#filter-map){display:none}
+#atlas.filtering{overflow:hidden}
+#atlas.filtering .trip-plan{padding-block:3svh;background:var(--paper)}
+#atlas #explore>p{font-size:clamp(15px,1.2vw,21px);margin:2.2svh 0 1.5svh}
+#atlas #walk-mode button{flex:1;padding:7px;font-size:14px}
+#atlas #walk-mode [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#atlas #minute-pick{margin:1.2svh 0}
+#atlas #minute-pick strong{font-size:clamp(28px,4.8svh,50px)}
+#atlas #walk-limit{padding:0;border:0;min-height:25px;background:transparent}
+#atlas .city-search :is(input,select){font-size:13px;padding:6px 10px}
+#atlas #campus-list{height:28svh;margin-top:1svh}
+#atlas #campus-list button{white-space:normal;padding:8px 3px;font-size:14px;border:0;border-bottom:1px solid var(--line);border-radius:0}
+#atlas #campus-list button:is(:hover,[aria-current=true]){color:var(--signal)}
+#atlas #refilter{align-self:flex-start;border:0;padding:0;color:var(--bus);font-size:14px;min-height:30px;margin-top:1vh}
+#atlas #filter-map{min-width:0;height:94svh;margin:0 3vw}
+#atlas #filter-map .map-tag{background:#17171be6;color:var(--ink);box-shadow:none}
+/* Both maps overscan. Soften the visible edges, keeping controls above the blur. */
+@media(min-width:800px){
+ #atlas.filtering::after,
+ #atlas .atlas-surface.leaflet-container::after,
+ #atlas .maplibregl-canvas-container::after{
+   content:"";position:absolute;inset:0;pointer-events:none;
+   --rim:linear-gradient(90deg,#000,transparent 12%,transparent 94%,#000),
+         linear-gradient(#000,transparent 7%,transparent 93%,#000);
+   background:linear-gradient(90deg,var(--paper),transparent 13%,transparent 94%,var(--paper)),
+              linear-gradient(var(--paper),transparent 7%,transparent 93%,var(--paper));
+   -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
+   -webkit-mask-image:var(--rim);mask-image:var(--rim);
+ }
+ #atlas.filtering::after{grid-column:2;grid-row:1}
+ #atlas #filter-map .map-tag{z-index:1}
+ #atlas .atlas-surface.leaflet-container::after{z-index:450}
+}
+#filter-map .rail{stroke:#6e676a}
+#filter-map .platform{fill:#948986}
+#filter-map .place{fill:#d0beb2}
+#filter-map .muted .mark{fill:#867c7c;stroke:#867c7c}
+#atlas.filtering .trip-plan>.source-line{display:none}
+#atlas.filtering .walk-samples:after{content:'数据来源：高德地图、© OpenStreetMap 贡献者';width:100%;font-size:12px;color:var(--muted);margin-top:1vh}
+@media(max-width:799px){
+ #atlas.filtering .trip-plan{padding:2svh 6vw 1svh}
+ #atlas.filtering #atlas-title{font-size:27px}
+ #atlas #filter-map{height:36svh;min-height:0;margin:0 5vw;overflow:hidden}
+ #atlas #campus-list{height:16svh}
+ #atlas #explore>p,#atlas.filtering .walk-samples{margin-top:1svh}
+ #atlas #minute-pick{margin:0 0 .5svh}
+ #atlas.filtering .walk-samples button{font-size:11px}
+}

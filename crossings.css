@@ -1,0 +1,179 @@
+#journey[data-stage=walk][data-ground=walk] :is(.trip-film-head,.trip-back){color:#fff1e1;background:transparent;text-shadow:0 1px 4px #17171b}
+.walk-samples{display:flex;flex-wrap:wrap;gap:.3em 1.1em;margin-top:1em}
+#atlas .walk-samples button,.walk-again{background:none;color:inherit;border:0;padding:.36em 0;min-height:0;line-height:1.4;font-size:clamp(13px,1.05vw,18px);border-bottom:1px solid currentColor;border-radius:0}
+#atlas .walk-samples button:hover,.walk-again:hover{color:var(--signal)}
+/* Let the graphic settle, then give the result its own brief beat. */
+#main .frame.is-on>.takeaway,#time-choice.is-on #time-delta {
+  animation:read-after .57s .64s var(--lift) backwards;
+}
+@keyframes read-after {from{opacity:0;transform:translate3d(0,12px,0)}}
+.frame p.takeaway {line-height:1.62;font-weight:560}
+#green .takeaway {font-size:clamp(17px,1.42vw,25px)}
+#green .frame h2:not(.meters) {font-size:clamp(31px,min(3.18vw,6.2vh),66px)}
+#last-walk .frame {gap:clamp(13px,2.65vh,32px);padding-right:55%}
+#last-walk .frame>p {font-size:clamp(16px,min(1.48vw,2.8vh),26px);line-height:1.68}
+#last-walk .frame>.dot-guide {font-size:clamp(14px,min(1.16vw,2.45vh),22px);color:var(--muted);max-width:32em}
+#last-walk .frame>.takeaway {font-weight:580}
+#last-walk .frame>h2 {font-size:clamp(31px,min(3.47vw,6.65vh),71px)}
+#last-walk .key-rail {color:var(--signal);font-weight:640}
+#last-walk .key-bus {color:#36576a;font-weight:640}
+#last-walk #platforms .your-stop {font-size:16px}
+#last-walk .walk-dots {width:min(38vw,64vh)}
+#last-walk .time-figure {max-width:680px}
+#time-delta {color:#332e2a}
+#walk-dots-scene:not(.is-on) .hit::before {transform:scale(.55);background:transparent}
+#last-walk .dot-grid .hit::before {transition-property:background-color,transform,border-color}
+#last-walk .dot-grid button:focus-visible {outline:none}
+#last-walk .dot-grid button:focus-visible::before {outline:2px solid var(--ink);outline-offset:3px}
+#last-walk .frame p, #walk-story p,#both-sides p,#why p,#crossings p {text-wrap:pretty}
+#crossings .still {background:#1b1a21;isolation:isolate}
+#crossings .frame {width:39vw;max-width:40vw}
+#crossings .frame p {line-height:1.72;font-size:clamp(17px,min(1.5vw,2.85vh),26px)}
+#crossings .frame h2 {font-size:clamp(32px,min(3.38vw,6.5vh),69px);line-height:1.32}
+#curb-scene {width:88%;left:23%;height:100%;image-rendering:pixelated;pointer-events:none;
+  mask-image:linear-gradient(90deg,transparent 10%,#000 48%);-webkit-mask-image:linear-gradient(90deg,transparent 10%,#000 48%)}
+#crossings .still::after {content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#1b1a21 5%,#1b1a21ae 36%,transparent 67%)}
+/* The three inks mean the same thing on the route, in a tile and in the film. */
+#crossings {--ground:#ffcf59;--bridge:#ff947c;--tunnel:#78ced7}
+#crossings :is(#at-the-light,#crossing-count) {transform:none;transition:none;visibility:visible}
+#crossings :is(#at-the-light,#crossing-count)>* {animation:none}
+#crossings #at-the-light {display:grid;grid-template-columns:100%;align-items:center;opacity:1}
+#at-the-light .curb-question,#at-the-light .curb-example {
+  grid-area:1/1;display:grid;justify-items:start;gap:clamp(14px,2.7vh,36px);width:100%;opacity:0
+}
+#crossings #at-the-light :is(p,h2) {justify-self:stretch;text-wrap:wrap}
+#crossing-visual {
+  position:absolute;top:50%;left:70%;width:min(49vw,98svh);aspect-ratio:700/510;
+  transform:translate(-50%,-50%);z-index:1;pointer-events:none;
+}
+#curb-map,#curb-map :is(canvas,svg) {position:absolute;inset:0;width:100%;height:100%}
+#curb-map {opacity:0}
+#curb-map canvas {filter:brightness(1.45)}
+#curb-trace {stroke-dasharray:1;stroke-dashoffset:1}
+#curb-map text {font:600 21px var(--sans);fill:currentColor;stroke:#1b1a21;stroke-width:6;paint-order:stroke;stroke-linejoin:round}
+#curb-point {color:var(--ground)}
+#crossings #crossing-count {
+  right:var(--edge);max-width:none;width:auto;display:grid;align-items:center;
+  grid-template-columns:41% 52%;justify-content:space-between;gap:0;opacity:0;
+  font-variant-numeric:tabular-nums;--cell-h:clamp(12px,min(3.72svh,1.93vw),40px)
+}
+#crossing-count .cross-copy {width:100%;display:grid;gap:clamp(11px,2.3svh,28px)}
+#crossings #crossing-count h2 {color:var(--cream);font-size:clamp(30px,min(3.24vw,6.1svh),66px);letter-spacing:-.035em}
+#crossings #crossing-count p {font-size:clamp(15px,min(1.35vw,2.45svh),23px);line-height:1.66}
+.cross-captions {display:grid}
+.cross-captions p {grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,visibility 0s .18s,transform .3s}
+#crossings:is([data-beat="3"],[data-beat="4"]) .exploring .cross-captions p:first-child,
+#crossings:is([data-beat="1"],[data-beat="2"]) .cross-captions p:first-child,
+#crossings[data-beat="3"] #crossing-count:not(.exploring) .cross-captions p:nth-child(2),
+#crossings[data-beat="4"] #crossing-count:not(.exploring) .cross-captions p:nth-child(3) {
+  visibility:visible;opacity:1;transform:none;transition:opacity .32s .14s,transform .35s var(--lift) .12s;
+}
+#cross-key,#cross-modes,#cross-key span,#cross-modes span,.cross-footer,.cross-heading {display:flex;align-items:center}
+#cross-key,#cross-modes {gap:1.3em;font:490 clamp(12px,min(1.12vw,2svh),19px)/1.5 var(--sans)}
+#cross-key span,#cross-modes span {gap:.38em;white-space:nowrap}
+#cross-key b {font-weight:650;font-size:1.23em}
+#cross-key i,#cross-modes i {width:.72em;height:.94em;border-radius:1px}
+.ink-ground {background:var(--ground)}
+.ink-bridge {background:var(--bridge)}
+.ink-tunnel {background:var(--tunnel)}
+#cross-inspector {border-top:1px solid #f4e7d936;padding-top:2svh;display:grid;gap:.5svh}
+.cross-pair {display:grid;gap:.15em;line-height:1.46}
+#cross-from {color:#d8ccc1;font-size:clamp(13px,min(1.13vw,2.05svh),19px)}
+#cross-from span {white-space:nowrap}
+#cross-from span::before {content:'·';margin:0 .85em}
+#cross-to {font-size:clamp(16px,min(1.48vw,2.67svh),25px);font-weight:600;white-space:nowrap}
+#cross-from::before,#cross-to::before {content:'';display:inline-block;vertical-align:.02em;margin-right:.73rem;width:.6rem;height:.6rem}
+#cross-from::before {border:2px solid var(--cream);border-radius:50%}
+#cross-to::before {background:var(--cream);width:.77rem;height:.77rem;margin-left:-.085rem;margin-right:.645rem;
+  background:linear-gradient(#1b1a21 0 0) center/63% 16% no-repeat,linear-gradient(#1b1a21 0 0) center/16% 63% no-repeat,var(--cream)}
+#cross-mini {position:relative;height:clamp(95px,25svh,330px)}
+#cross-mini canvas {position:absolute;inset:0;width:100%;height:100%}
+.cross-footer {justify-content:space-between}
+#cross-modes {font-size:clamp(12px,min(1.02vw,1.9svh),17px);gap:.9em}
+#road-stripes {width:100%;justify-self:end;max-width:86svh;align-self:center;display:grid;gap:2.35svh}
+#road-stripes figcaption {font:450 clamp(13px,min(1.12vw,2svh),19px)/1.5 var(--sans);color:#ded3ca}
+#strip-field {display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));row-gap:2.75svh;margin-inline:-.5%}
+.cross-group {grid-column:1/-1;display:grid;gap:.85svh}
+.cross-group.ways-3 {grid-column:span calc(var(--cols) - var(--empty))}
+.cross-group.ways-0 {grid-column:span var(--empty)}
+.cross-heading {padding-left:.17em;align-items:baseline;gap:.65em;font:600 clamp(16px,min(1.39vw,2.5svh),26px)/1.25 var(--sans)}
+.cross-heading span {font-size:.92em;font-weight:490;color:#d8cabe}
+.cross-cells {display:grid;grid-template-columns:repeat(var(--cols),1fr);grid-auto-rows:var(--cell-h)}
+.ways-3 .cross-cells {grid-template-columns:repeat(calc(var(--cols) - var(--empty)),1fr)}
+.ways-0 .cross-cells {grid-template-columns:repeat(var(--empty),1fr)}
+.cross-cells button {
+  appearance:none;display:grid;place-items:center;position:relative;outline:0;
+  background:transparent;border:none;padding:0;min-width:0;min-height:0;
+}
+.cross-cells button span {display:grid;width:68%;height:71%;grid-auto-rows:1fr;gap:1.5px;position:relative}
+.cross-cells button i {display:block;border-radius:.7px}
+.ways-0 button span {border:1.5px solid #c5bbb3}
+.cross-cells button:is(:focus-visible,[aria-pressed=true]) span {outline:1.7px solid #fff4de;outline-offset:1.5px}
+#strip-field.pinned [aria-pressed=true] span {outline-color:#fff;box-shadow:0 0 0 2px #1b1a21,0 0 0 4px #fff6df}
+#crossings #crossing-count .walk-again:hover,#crossings #at-the-light .walk-again:hover {color:var(--ground)}
+@media(prefers-reduced-motion:no-preference){
+  #cross-mini canvas {animation:curb-glow .24s var(--lift)}
+  @keyframes curb-glow {from{opacity:.52}}
+  #crossings[data-beat="3"] .ways-2 .cross-heading,#crossings[data-beat="4"] .ways-3 .cross-heading {color:white}
+  #crossings[data-beat="3"] .ways-2 button span,#crossings[data-beat="4"] .ways-3 button span {animation:cross-focus .52s var(--lift)}
+  @keyframes cross-focus {0%{transform:translateY(0)}40%{transform:translateY(-3px)}}
+}
+@media(min-width:741px) and (max-width:1080px){
+  #crossings #crossing-count {grid-template-columns:44% 52%}
+  #cross-key,#cross-modes {gap:.6em}
+  #cross-key b {font-size:1em}
+  #cross-to {font-size:1.45vw}
+  #crossings #crossing-count p {font-size:1.52vw}
+}
+#crossings .walk-again {color:var(--cream);background:none;border-color:#f5e5d599}
+#crossings .walk-again:hover{color:var(--ember)}
+#homeward {position:relative;min-height:100vh;min-height:100svh;display:grid;align-items:center;padding:10vh var(--edge);overflow:hidden;isolation:isolate}
+#home-art,#homeward::after {position:absolute;width:100%;height:100%;inset:0;z-index:-1}
+#homeward::after{content:'';background:linear-gradient(90deg,#171521eb,#21192ac9 45%,#17152119 83%),linear-gradient(0deg,#171521c2,transparent 35%)}
+#homeward .home-copy {display:grid;gap:4vh}
+#homeward .home-copy p{font-size:var(--copy);line-height:1.82}
+#home-title {font:680 clamp(32px,min(3.43vw,6.7vh),73px)/1.45 var(--display-font);letter-spacing:-.025em}
+.home-copy>* {transition:opacity .48s ease,transform .72s var(--lift)}
+.home-copy h2 {transition-delay:.32s}
+.home-copy p:last-child {transition-delay:.68s}
+#homeward:not(.present) .home-copy>*{opacity:0;transform:translateY(16px)}
+#homeward nav {position:absolute;left:var(--edge);bottom:5vh;font-size:clamp(13px,1vw,17px)}
+@media(min-width:741px){
+  #walk-story .frame,#both-sides .frame {width:35vw}
+  /* Give explicit line breaks the full copy column in Safari's flex layout. */
+  #last-walk .frame>p,#walk-story .frame>p,#both-sides .frame>p,#crossings .frame>p {
+    align-self:stretch;
+    text-wrap:wrap;
+  }
+  #atlas .trip-plan {padding-block:clamp(20px,4vh,65px)}
+  #atlas .trip-plan>.source-line {margin-top:clamp(14px,2.5vh,28px)}
+  #atlas #atlas-form {margin-top:clamp(14px,3vh,38px);gap:clamp(12px,2vh,29px)}
+  #atlas .walk-samples {gap:.18em .9em}
+  #atlas .walk-samples button {font-size:clamp(12px,1vw,17px)}
+}
+@media(max-width:740px){
+  #crossings .frame,#last-walk .frame{padding-right:5vw;max-width:97vw;width:95vw;justify-content:flex-start;gap:9px;padding-top:5vh}
+  #last-walk .frame>p,#last-walk .frame>.dot-guide,#crossings .frame p{font-size:14px}
+  #crossings .frame h2,#last-walk .frame>h2{font-size:26px}
+  #last-walk .diagram{left:5vw;top:72%;width:86vw}
+  #last-walk .walk-dots{left:50%;width:min(60vw,37vh)}
+  #crossing-visual{width:min(98vw,60svh);left:50%;top:70%}
+  #crossings #at-the-light {align-items:start}
+  #crossings #crossing-count {grid-template-columns:100%;align-content:center;gap:2.3svh;padding:0 0 4svh;--cell-h:2svh}
+  #crossings #crossing-count h2 {font-size:clamp(20px,3svh,29px);line-height:1.14}
+  #crossings #crossing-count p,#cross-key,#cross-modes,#cross-from,#cross-to,#road-stripes figcaption {font-size:clamp(10px,1.62svh,14px);line-height:1.34}
+  #crossing-count .cross-copy,#at-the-light .curb-question,#at-the-light .curb-example {gap:1.25svh}
+  #cross-to {white-space:normal}
+  #cross-from span {display:block;padding-left:1.35rem}
+  #cross-from span::before,#cross-help span {display:none}
+  #cross-inspector {grid-template-columns:52% 48%;align-items:center;padding-top:.7svh}
+  #cross-mini {grid-column:2;grid-row:1/3;height:14svh}
+  .cross-footer {display:grid;justify-items:start;gap:1px}
+  #cross-modes {gap:.5em;font-size:2.52vw}
+  #road-stripes,#strip-field {row-gap:1.5svh}
+  .cross-heading {font-size:clamp(12px,1.8svh,16px)}
+  .cross-group {gap:.75svh}
+  .cross-cells button span {gap:1px}
+  #curb-map text {font-size:24px}
+  #curb-scene {left:0;width:100%;height:55%;top:45%;mask-image:linear-gradient(transparent,#000 25%)}
+}

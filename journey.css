@@ -1,0 +1,238 @@
+#atlas,#journey {
+  position:relative;
+  isolation:isolate;
+  min-height:100vh;
+  min-height:100svh;
+  scroll-margin:0;
+  display:grid;
+  align-items:center;
+  background:var(--paper);
+  color:var(--ink);
+  --action:#ae3824;
+  --ease:cubic-bezier(.22,.74,.28,1);
+  font-family:var(--sans);
+  font-variant-numeric:tabular-nums;
+  overflow-anchor:none;
+}
+#atlas { grid-template-columns:minmax(410px,36%) minmax(0,1fr); }
+#atlas h2,#journey h2 {
+  margin:0;
+  font:720 clamp(38px,4.2vw,72px)/1.23 var(--display-font,var(--sans));
+  letter-spacing:-.04em;
+}
+#atlas #atlas-title {font-size:clamp(34px,min(3.5vw,6.4vh),65px);text-wrap:balance}
+#atlas .trip-plan {
+  position:relative;
+  z-index:2;
+  padding:clamp(40px,7vh,108px) clamp(36px,4.2vw,96px);
+  align-self:stretch;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-width:0;
+}
+#atlas-form {
+  /* The footer has its own stacking context. Keep its ink below both popovers. */
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:clamp(14px,2.8vh,32px);
+  margin-top:clamp(22px,5vh,64px);
+}
+#atlas .trip-plan > .source-line {z-index:auto}
+#atlas .trip-field:focus-within {z-index:2}
+#atlas-form .trip-field .trip-list {max-height:min(30vh,275px,var(--list-room,100vh));overflow-x:hidden}
+#atlas .trip-list.above {top:auto;bottom:calc(100% + 6px)}
+#atlas .trip-list .trip-empty {padding:9px 12px;font-size:14px;color:var(--muted)}
+#atlas :is(input,select,button,summary),#journey :is(button,select,a:where(.trip-back,#trip-compare)) {
+  min-height:41px;
+  padding:9px 16px;
+  font:550 15px/1.4 var(--sans);
+  border:1px solid #29262a42;
+  border-radius:8px;
+  background:transparent;
+  color:var(--ink);
+  white-space:nowrap;
+  min-width:0;
+  cursor:pointer;
+  font-variant-numeric:tabular-nums;
+  transition:background-color .22s var(--ease),color .22s var(--ease),transform .22s var(--ease),border-color .22s var(--ease);
+}
+#atlas :is(button,summary,select):hover,#atlas input:hover {background-color:#43352509}
+#atlas button:active:not(:disabled),#journey :is(button,a):active:not(:disabled){transform:scale(.965)}
+#atlas :is(select,input):focus-visible,#journey :is(select,button,a):focus-visible{outline:2px solid var(--action);outline-offset:3px}
+#atlas select,#journey select {appearance:none;-webkit-appearance:none;padding-right:30px;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+  background-position:calc(100% - 17px) center,calc(100% - 12px) center;
+  background-size:5px 5px;
+  background-repeat:no-repeat;
+}
+#atlas label,#trip-reference label {display:block;font-size:14px;font-weight:580;}
+#atlas input[type=search],#trip-bus-fields select {
+  width:100%;
+  margin-top:5px;
+  text-overflow:ellipsis;
+}
+#atlas input[type=search] {
+  cursor:text;border:none;border-bottom:1px solid #45342659;border-radius:0;
+  font-size:clamp(17px,1.28vw,22px);font-weight:540;padding:8px 0 10px;
+}
+#atlas input[type=search]:focus {outline:0;border-color:var(--action);background:transparent}
+#atlas .trip-field {position:relative;min-width:0;}
+#atlas .trip-list,#trip-layers > div {
+  position:absolute;
+  z-index:3;
+  left:0;
+  right:0;
+  top:calc(100% + 6px);
+  padding:6px;
+  background:#fffaf3;
+  border:1px solid #29262a2b;
+  border-radius:10px;
+  box-shadow:0 12px 32px #27181112;
+  max-height:min(30vh,275px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  animation:trip-pop .22s var(--ease) both;
+}
+@keyframes trip-pop{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+#atlas .trip-list [role=option] {padding:9px 12px;border-radius:5px;font-size:14px;cursor:pointer;}
+#atlas .trip-list [aria-selected=true], #atlas .trip-list [role=option]:hover {background:#211e2011;}
+.trip-options,.trip-clock,#trip-reference,.trip-film-controls,.trip-map-tools {display:flex;gap:9px;align-items:center}
+#atlas-form .trip-options button {flex:1;}
+#atlas .trip-clock {justify-content:space-between;margin-top:18px;gap:7px;}
+.trip-clock label {margin-right:auto;white-space:nowrap}
+#atlas .trip-clock :is(select,input) {font-size:14px;width:auto;}
+#atlas .trip-clock input {padding:6px 10px;}
+#atlas #atlas-summary {min-height:3em;font-size:15px;line-height:1.65;color:var(--muted);text-wrap:pretty}
+#atlas #atlas-watch,#journey #trip-go {padding:.86em 1.6em;justify-self:start;font-weight:650;}
+#atlas .trip-geography {position:relative;align-self:stretch;}
+#atlas #atlas-map {position:absolute;inset:0;width:100%;height:100%;border:0;background:#f0ebe2;}
+#atlas .trip-map-tools {position:absolute;top:22px;left:65px;z-index:1;flex-wrap:wrap;}
+#atlas .trip-map-tools :is(button,select,summary) {font-size:13px;min-height:36px;background-color:#fffaf3;}
+#atlas .trip-map-tools :is(button,select,summary):hover {background-color:#ede6db;}
+#trip-layers {position:relative}
+#trip-layers > div {right:auto;width:min(354px,43vw);max-height:67vh;padding:18px;}
+#trip-layers summary {display:flex;align-items:center;list-style:none;gap:8px;}
+#trip-layers summary:after {content:'⌄';transform:translateY(-2px);}
+#trip-layers summary::-webkit-details-marker {display:none;}
+#trip-layers select {width:100%;}
+#trip-layers [data-limit] {padding-inline:9px;flex:1;}
+#atlas-cover-count {font-size:14px;margin-top:12px;}
+#atlas-source:empty,#atlas-feedback:empty {display:none}
+#atlas-source,#atlas-feedback {font-size:11px;color:var(--muted);}
+#atlas [aria-pressed=true],#atlas .trip-map-tools button[aria-pressed=true] {background-color:var(--ink);border-color:var(--ink);color:#fff9ef}
+#atlas [aria-pressed=true]:hover,#atlas .trip-map-tools button[aria-pressed=true]:hover {background-color:#3b3431}
+#atlas #atlas-watch {color:#fff;background:var(--action);border-color:transparent}
+#atlas #atlas-watch:not(:disabled):hover {background:#922a1d}
+#atlas .leaflet-container,#atlas .leaflet-tooltip,#atlas .leaflet-control-attribution {font-family:var(--sans)}
+#atlas .atlas-surface.leaflet-container {
+  background-color:#efeae1;
+  background-image:radial-gradient(#7b694322 .8px,transparent 1px);
+  background-size:18px 18px;
+}
+#atlas .atlas-surface.has-streets {background:#f5f0e7}
+#atlas .is-bus-view .leaflet-atlas-network-pane {display:none}
+#atlas .atlas-streets {position:absolute;inset:0 auto auto 0;max-width:none;pointer-events:none}
+#atlas #atlas-basemap {width:112px;padding-left:13px;}
+#atlas .leaflet-control-attribution {font-size:11px;background:#fffaf3da;}
+#atlas .leaflet-control-attribution a {color:#4e4844;}
+#atlas .trip-map-caption {
+  position:absolute;
+  left:0;top:0;
+  z-index:480;
+  pointer-events:none;
+  color:#352b27;
+  font:650 14px/26px var(--sans);
+  white-space:nowrap;
+  text-shadow:0 0 4px #fff,0 0 5px #fff,0 0 10px #fff;
+}
+#atlas .trip-map-caption.is-exit {font-size:12px;color:#873725}
+#atlas .leaflet-zoom-anim ~ .trip-map-caption {visibility:hidden}
+#atlas .leaflet-control-zoom {border:1px solid #29262a29;border-radius:8px;box-shadow:none;overflow:hidden;margin:22px 0 0 18px;}
+#atlas .leaflet-control-zoom a {background:#fffaf3;color:var(--ink);font-family:var(--sans);}
+#atlas .trip-plan .source-line,#journey #trip-decision .source-line {position:static;text-align:left;margin-top:clamp(20px,4vh,48px);font-size:12px;letter-spacing:0}
+#journey {
+  background:#17171b;
+  --ink:#fff0df;
+  --action:#ff866d;
+  color:var(--ink);
+  padding:clamp(85px,12vh,120px) 0 clamp(42px,7vh,80px);
+  overflow:hidden;
+}
+#journey #journey-canvas {position:absolute;inset:0;width:100%;height:100%;z-index:-2;}
+#journey .trip-film-head {display:flex;justify-content:space-between;gap:20px;align-items:center;position:absolute;top:3.5vh;left:5vw;right:5vw;}
+.trip-film-head time {font:600 24px/1 var(--sans);font-variant-numeric:tabular-nums;}
+#journey-status {margin-left:auto;text-align:right;font:520 16px/1.35 var(--sans);}
+#journey a {text-decoration:none;display:inline-flex;align-items:center}
+#journey:not([data-stage=decision],[data-stage=arrived]) #trip-decision,
+#journey:is([data-stage=decision],[data-stage=arrived]) .trip-film-controls {display:none;}
+#journey:is([data-stage=train],[data-stage=exit]) #journey-status {display:none;}
+#journey .trip-film-controls {position:absolute;bottom:4vh;justify-content:center;left:0;right:0;}
+#journey :is(button,select,a:where(.trip-back,#trip-compare)){border-color:#fff3;background-color:#211f24;color:#fff0df}
+#journey .trip-back,#journey #trip-compare {color:inherit;padding-inline:0;border:0;background:none}
+#journey #trip-compare {padding-inline:12px}
+#journey :is(button,select,a):hover {border-color:#fff8;background-color:#393035}
+#journey .trip-back:hover,#journey #trip-compare:hover{color:var(--action);background:none}
+#journey button[aria-pressed=true],#journey #journey-play {background:#fff0df;color:#17171b;}
+#journey #trip-go {background:var(--action);color:#17171b;border-color:transparent;}
+#journey #trip-go:not(:disabled):hover {background:#ffac91}
+#journey[data-stage=walk] .trip-film-head {color:#211d21;}
+#journey[data-stage=walk] .trip-back {color:#211d21;background:#f5f0e7;padding-inline:12px}
+#journey[data-stage=walk] .trip-back:hover {color:#992b1e}
+#journey[data-stage=walk] .trip-film-controls button {border:1px solid #17171b;background:#17171b;color:#fff0df}
+#journey[data-stage=walk] #journey-play {background:#f5f0e7;color:#17171b}
+#trip-decision {
+  width:44vw;
+  margin-left:5vw;
+  text-align:left;
+  animation:trip-in .58s .08s var(--ease) both;
+}
+@keyframes trip-in {from{opacity:0;transform:translate3d(-24px,0,0)}to{opacity:1;transform:none}}
+#journey h2 {font-size:clamp(30px,min(3.15vw,5.6vh),56px);text-wrap:balance}
+#trip-distances {margin:12px 0 28px;font-size:clamp(15px,1.4vw,20px);color:#e2cdbf;}
+#trip-decision .trip-options,#trip-reference {flex-wrap:wrap;}
+#trip-estimate {margin:clamp(18px,3vh,35px) 0 16px;line-height:1.55;}
+#trip-outcome {font-size:clamp(21px,2.05vw,36px);font-weight:600;}
+#trip-route {max-width:700px;margin:7px 0;font-size:clamp(14px,1.1vw,18px);color:#d9c9be;text-wrap:pretty;}
+#trip-difference {font-size:clamp(15px,1.26vw,22px);color:var(--action);font-weight:600;}
+#journey #trip-reference select {min-height:33px;font-size:14px;padding:6px 30px 6px 10px;color-scheme:dark}
+#trip-reference label {font-weight:500;font-size:14px;}
+#trip-decision .trip-decide {margin-top:clamp(24px,4vh,52px);}
+#journey #trip-decision .source-line {color:#bfb0a7}
+#journey :disabled,#atlas :disabled {opacity:.5;cursor:default;}
+/* Sliding leaves used only for deliberate travel, never for a scroll. */
+.trip-doors {position:fixed;inset:0;z-index:100000;display:flex;overflow:hidden;pointer-events:auto}
+.trip-doors i {position:absolute;left:0;top:0;bottom:0;width:calc(50% + 1px);background:#382631;border-right:5px solid #16141c;box-shadow:inset -2px 0 #c77555,inset -8px 0 #65404a;transform:translate3d(-101%,0,0)}
+.trip-doors i+i {left:auto;right:0;border-left:5px solid #16141c;border-right:0;box-shadow:inset 2px 0 #c77555,inset 8px 0 #65404a;transform:translate3d(101%,0,0)}
+.trip-doors i:before {content:"";position:absolute;top:22%;bottom:49%;right:7%;width:min(36vw,65vh);border:12px solid #1d1921;border-radius:10px;background:linear-gradient(120deg,#24202d 58%,#302a37 58% 65%,#24202d 65% 69%,#302a37 69% 72%,#24202d 72%);box-shadow:0 2px #bd7d52}
+.trip-doors i+i:before {left:7%}
+.trip-doors i:after {content:"";position:absolute;top:60%;left:0;right:0;height:2.4vh;background:#bc4332;border-top:2px solid #ff926a;border-bottom:4px solid #79313c}
+@media(max-height:735px){
+  #atlas .trip-plan {padding-block:24px}
+  #atlas-form {margin-top:20px;gap:14px}
+  #atlas .trip-clock {margin-top:12px}
+  #journey {padding-block:72px 26px;}
+  #trip-distances{margin:7px 0 16px;}
+  #trip-estimate{margin:14px 0 10px;}
+  #trip-decision .trip-decide{margin-top:18px;}
+  #atlas .trip-plan .source-line,#journey #trip-decision .source-line {margin-top:16px;}
+}
+@media(max-width:940px) {
+  #atlas .trip-plan {padding-inline:32px}
+  #atlas .trip-map-tools {left:54px;gap:6px}
+  #atlas .trip-map-tools :is(button,summary){padding:6px 8px;}
+  #atlas #atlas-basemap {width:98px;padding-left:9px;}
+  #trip-layers > div {left:auto;right:-70%;width:min(335px,72vw)}
+}
+@media(max-width:799px) {
+  #atlas {grid-template-columns:minmax(0,1fr);}
+  #atlas .trip-plan {padding:36px 7vw;}
+  #atlas .trip-geography {min-height:48vh;}
+  #journey-status {display:none;}
+  #atlas .trip-map-tools {top:18px;left:55px;gap:6px;}
+  #trip-decision {width:90vw;margin-bottom:32vh}
+  #journey #trip-compare {padding-inline:2px}
+}
+@media(prefers-reduced-motion:reduce){#trip-decision,#atlas .trip-list,#trip-layers > div{animation:none}#atlas *,#journey *{transition:none}}

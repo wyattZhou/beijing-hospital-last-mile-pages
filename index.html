@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#17171b">
+  <meta name="description" content="从五棵松的站牌出发，看看北京 65 个三甲医院院区，下车后还要走多远。">
+  <title>出站之后 · 北京三甲医院的最后一段路</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect rx='10' width='40' height='40' fill='%23211e20'/%3E%3Cpath stroke='%23ff705b' fill='none' stroke-width='4' d='M10 30V18h10v-8h10'/%3E%3C/svg%3E">
+  <style>
+    html,body{margin:0;background:#17171b}
+    .reel:not([data-beat]) .frame:not(.title-frame),#top:not([data-beat]) .source-line{display:none}
+  </style>
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="vendor/maplibre-gl.css">
+  <link rel="stylesheet" href="styles.css?v=walk20">
+  <link rel="stylesheet" href="journey.css?v=walk20">
+  <link rel="stylesheet" href="explore.css?v=walk26">
+  <link rel="stylesheet" href="edition.css?v=walk25">
+  <link rel="stylesheet" href="population.css?v=walk12">
+  <link rel="stylesheet" href="crossings.css?v=walk334i">
+  <link rel="stylesheet" href="scenes.css?v=walk29">
+  <script defer src="street-art.js?v=scroll4"></script>
+  <script defer src="story.js?v=walk334o"></script>
+  <script defer src="data.js?v=tongzhou1"></script>
+  <script defer src="stops.js?v=walk20"></script>
+  <script defer src="vendor/coordtransform.js"></script>
+  <script defer src="beijing-base.js?v=walk20"></script>
+  <script async src="beijing-roads.js?v=walk20"></script>
+  <script defer src="opening-route.js?v=walk22"></script>
+  <script defer src="opening.js?v=walk29"></script>
+  <script defer src="scenes.js?v=walk15"></script>
+  <script defer src="vendor/leaflet.js"></script>
+  <script defer src="vendor/maplibre-gl.js"></script>
+  <script defer src="vendor/d3.min.js"></script>
+  <script defer src="metro-data.js"></script>
+  <script defer src="metro-journey.js?v=walk20"></script>
+  <script defer src="coverage-areas.js?v=walk20"></script>
+  <script defer src="coverage-map.js?v=walk5"></script>
+  <script defer src="coverage.js?v=walk12"></script>
+  <script defer src="barriers.js?v=tongzhou1"></script>
+  <script defer src="crossing-points.js?v=walk334h"></script>
+  <script defer src="crossings.js?v=walk334i"></script>
+  <script defer src="atlas.js?v=walk8"></script>
+  <script defer src="walk-pixels.js?v=walk334h"></script>
+  <script defer src="journey-film.js?v=walk20"></script>
+  <script defer src="app.js?v=walk13"></script>
+  <script defer src="journey-app.js?v=walk334h"></script>
+  <link rel="stylesheet" href="return.css?v=scroll3">
+</head>
+<body>
+  <a class="skip" href="#atlas">跳到我的行程</a>
+  <main id="main">
+    <section id="top" class="reel night carry" aria-labelledby="story-title">
+      <div class="still">
+        <canvas class="street" id="stop-art" aria-hidden="true"></canvas>
+        <div class="shade"></div>
+        <div class="frame title-frame is-on">
+          <h1 id="story-title">出站之后</h1>
+          <p>到医院，还要走多远？</p>
+        </div>
+        <div class="frame" id="returning">
+          <div class="return-view" aria-hidden="true">
+            <canvas id="return-art"></canvas>
+            <span class="stop-tag far">马路对面 · 来时下车<br><b>五棵松桥东</b></span>
+            <span class="stop-tag near">医院门口<br><b>五棵松桥东</b></span>
+          </div>
+          <div class="comic-voice" aria-live="polite" aria-atomic="true"><small id="voice"></small><p id="line-text"></p></div>
+          <div class="overlook" aria-hidden="true">
+            <span class="arrive">五棵松桥东<small>来时下车 · 1 路</small></span>
+            <span class="east">五棵松桥东<small>医院这侧 · 无 1 路</small></span>
+            <span class="west">五棵松桥西<small>返程上车 · 1 路往东 →</small></span>
+            <span class="footbridge">过街天桥</span>
+            <span class="junction">西四环桥下路口</span>
+            <span class="meters">从 301 医院门口到桥西站，步行约 <b>300 米</b></span>
+          </div>
+        </div>
+        <p class="source-line" id="stop-credit" inert><span class="adapted">情景与对白改编自</span><span class="normal-source">数据来源：</span><a href="https://item.btime.com/47eb13q0lbn99vb61a0vs6ilrl0">北京交通广播</a><span class="map-note"> · 路网示意据高德地图、© OpenStreetMap 贡献者</span></p>
+        <a class="pull" aria-label="向下阅读" href="#returning"><svg width="25" height="42" viewBox="0 0 25 42" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v34m-8-8 8 8 8-8"/></svg></a>
+      </div>
+    </section>
+
+    <section id="coverage" tabindex="-1" aria-labelledby="coverage-title"></section>
+
+    <section id="green" class="reel night carry" aria-labelledby="green-title">
+      <div class="still">
+        <div class="frame">
+          <h2 id="green-title">住在一刻钟之外，<br>怎么去医院？</h2>
+          <p>先看北京中心城区的一个工作日。</p>
+        </div>
+        <div class="frame green-summary">
+          <p>根据北京交通发展研究院发布的<br>《2026 北京市交通发展年度报告》，<br>2025年北京中心城区绿色出行比例达到</p>
+          <h2 class="meters"><span id="green-number">76.5</span><small>%</small></h2>
+          <p class="green-trips">每 1,000 次出行中，<br>有 <em>239</em> 次搭乘地铁或公交。</p>
+        </div>
+        <div class="crowd-chart">
+          <canvas id="crowd" aria-hidden="true"></canvas>
+          <dl class="frame mode-list">
+            <div><dt>城市轨道交通</dt><dd>150 次</dd></div>
+            <div><dt>公共汽电车</dt><dd>89 次</dd></div>
+            <div><dt>其他绿色出行</dt><dd>526 次</dd></div>
+            <div><dt>其余出行</dt><dd>235 次</dd></div>
+          </dl>
+        </div>
+        <div class="frame" id="trip-question">
+          <h2>坐地铁或公交去看病，<br>下车后还要走多远？</h2>
+          <p>我们选取北京 65 个三甲医院院区，分别测量从地铁出口和公交站走到同一院门的距离，并比较预计步行时间。</p>
+        </div>
+        <p class="source-line">图中每个小人代表一次出行，共 1,000 次。</p>
+      </div>
+    </section>
+    <section id="walk-story" class="reel night carry" aria-label="地铁出站后的绕行距离与天坛医院实例">
+      <div class="still">
+        <canvas id="opening-route" aria-hidden="true"></canvas>
+        <div class="frame" id="distance-scene" data-steps="2">
+          <h2>
+            <span class="distance-question">看起来更近，<br>实际上……</span>
+            <span class="distance-result">沿街走到院门，<br>平均多走 <b id="extra-m"></b>。</span>
+          </h2>
+          <p class="distance-result">地图上的直线能穿过楼房和围墙，<br>人却得沿街绕到院门。按每秒 1.25 米算，<br>平均要多走 <b id="extra-min"></b>。</p>
+          <p id="distance-answer"></p>
+          <div class="distance-control">
+            <label for="distance-limit">距离上限 <output id="distance-readout" for="distance-limit">1 公里</output></label>
+            <input type="range" id="distance-limit" min="300" max="2000" value="1000" step="50">
+          </div>
+        </div>
+        <div class="frame" id="tiantan-copy" data-steps="4">
+          <p>以天坛医院为例，从花乡东桥站 <span>A2 口</span>到院门，直线距离只有 <b>563 米</b>。</p>
+          <p data-reveal="3">但实际行走时，需要先沿南四环西路辅路<span>往西走</span>，到了路口右转，再沿樊羊路辅路向北，</p>
+          <p data-reveal="4">一共要走 <b>817 米</b>，</p>
+          <p data-reveal="5">比直线距离多 <b>254 米</b>，<span>相当于多走了约 <b>45%</b> 的路程。</span></p>
+        </div>
+        <figure class="diagram distance-diagram" aria-label="65 个院区从地铁出口到院的距离变化">
+          <div class="flat-toggle" id="distance-kind" role="group" aria-label="距离类型"><button aria-pressed="true">直线距离</button><button aria-pressed="false">步行距离</button></div>
+          <svg id="distance-plot" viewBox="0 0 620 370" role="img"></svg>
+          <figcaption><span id="distance-caption"></span><span id="distance-guide"></span></figcaption>
+        </figure>
+        <p class="source-line">数据来源：高德地图<span id="walk-credit" hidden>、© OpenStreetMap 贡献者</span></p>
+      </div>
+    </section>
+
+    <section id="last-walk" class="reel night" aria-label="换个下车点">
+      <div class="still">
+        <div class="frame" id="walk-dots-scene">
+          <h2>如果坐公交车，<br>你大概率可以少走一些路</h2>
+          <div class="flat-toggle" id="walk-budget" role="group" aria-label="步行时间上限">
+            <button aria-pressed="true">5 分钟</button><button aria-pressed="false">10 分钟</button><button aria-pressed="false">15 分钟</button>
+          </div>
+          <p class="takeaway" id="dot-outcome" aria-live="polite"><span id="dot-min"></span> 分钟内，从最近的公交站能走到 <b class="key-bus" id="dot-bus"></b> 个院区，从所选地铁口能走到 <b class="key-rail" id="dot-rail"></b> 个。</p>
+          <p>从最近的公交站步行，10 分钟内可以到达这 65 个院区。这说明就这组样本的末段步行距离而言，公交比地铁更能覆盖就医的“最后一公里”。</p>
+          <figure class="diagram walk-dots">
+            <div><div class="row-label">从地铁出口走<span id="rail-total"></span></div><div class="dot-grid" id="rail-grid"></div></div>
+            <div><div class="row-label">从公交站走<span id="stop-total"></span></div><div class="dot-grid" id="stop-grid"></div></div>
+            <figcaption id="dot-label" aria-live="polite"></figcaption>
+          </figure>
+        </div>
+        <div class="frame" id="time-choice" data-steps="2">
+          <h2>但是，少走一些路<br>并不意味着一定更快</h2>
+          <p>仍以天坛医院为例，从花乡东桥站 A2 口走 59 米，换乘 353 路，在花乡桥北下车后再走 61 米到院门。步行距离从 817 米减至 120 米。</p>
+          <p>但等车、坐车也要时间。根据我们的测算，周中上午 7:30 至 10:30 的四个出站时点，直接步行都比换乘 353 路更快。</p>
+          <p id="transfer-finding" data-reveal="2"></p>
+          <a class="forward" href="#atlas" data-reveal="2">换你出发 <span aria-hidden="true">→</span></a>
+          <figure class="diagram time-figure">
+            <canvas id="transfer-map" role="img" aria-label="353 路站点示意，从地铁花乡东桥站上车，花乡桥北下车"></canvas>
+            <div class="row-label"><div class="flat-toggle" id="time-switch" role="group" aria-label="花乡东桥出站时刻"><button aria-pressed="false">06:30</button><button aria-pressed="true">08:30</button></div></div>
+            <div class="rail-time"><span>直接步行</span><strong></strong><i></i></div>
+            <div class="bus-time"><span>换乘 353 路</span><strong></strong><i></i></div>
+            <figcaption id="time-delta" aria-live="polite"></figcaption>
+          </figure>
+        </div>
+        <p class="source-line">数据来源：高德地图、© OpenStreetMap 贡献者</p>
+      </div>
+    </section>
+
+    <section id="atlas" class="filtering" aria-labelledby="atlas-title">
+      <div class="trip-plan">
+        <h2 id="atlas-title">这回，你来走。</h2>
+        <div id="explore">
+          <p>下车后，希望几分钟内走到院门？</p>
+        <div class="city-controls" id="walk-mode" role="group" aria-label="步行起点">
+          <button type="button" data-origin="metro" aria-pressed="true">地铁出口</button>
+          <button type="button" data-origin="bus" aria-pressed="false">最近的公交站</button>
+        </div>
+        <div id="minute-pick">
+          <label for="walk-limit" id="limit-value"></label>
+          <output for="walk-limit campus-search" id="result-count" aria-live="polite"></output>
+          <input id="walk-limit" type="range" min="1" max="31" value="10" step="1" aria-label="下车后最多步行几分钟">
+        </div>
+        <div class="city-controls city-search">
+          <input type="search" id="campus-search" placeholder="搜索医院、院区或车站" aria-label="搜索医院、院区或车站">
+          <select id="campus-sort" aria-label="院区排序">
+            <option value="walk">步行距离 ↑</option><option value="direct">直线距离 ↑</option><option value="gap">多走距离 ↓</option>
+          </select>
+        </div>
+        <div id="campus-list"></div>
+        <div id="campus-empty" hidden>没有符合条件的院区 <button type="button" id="reset-filters">重置</button></div>
+        </div>
+        <button id="refilter" type="button">← 重新选择步行时间和院区</button>
+        <form id="atlas-form" autocomplete="off">
+          <div class="trip-field">
+            <label for="atlas-campus">想去哪里？</label>
+            <input id="atlas-campus" type="search" role="combobox" aria-controls="atlas-campuses" aria-expanded="false" aria-autocomplete="list" placeholder="搜索医院或院区" required>
+            <div class="trip-list" id="atlas-campuses" role="listbox" aria-label="院区" hidden></div>
+          </div>
+          <div class="trip-options" role="group" aria-label="到院方式">
+            <button type="button" id="trip-rail" aria-pressed="true">坐地铁</button>
+            <button type="button" id="trip-bus" aria-pressed="false">坐公交</button>
+          </div>
+          <div id="trip-train-fields">
+            <div class="trip-field">
+              <label for="atlas-station">从哪站出发？</label>
+              <input id="atlas-station" type="search" role="combobox" aria-controls="atlas-stations" aria-expanded="false" aria-autocomplete="list" placeholder="搜索地铁站" required>
+              <div class="trip-list" id="atlas-stations" role="listbox" aria-label="地铁站" hidden></div>
+            </div>
+            <div class="trip-clock">
+              <label for="atlas-time">出发时刻</label>
+              <select id="trip-day" aria-label="出发日"><option value="weekday">周中</option><option value="weekend">周末</option></select>
+              <input id="atlas-time" type="time" value="08:06" required>
+            </div>
+          </div>
+          <div id="trip-bus-fields" hidden>
+            <label for="trip-stop">在哪一站下车？</label>
+            <select id="trip-stop"></select>
+            <select id="trip-direction" aria-label="线路方向"></select>
+          </div>
+          <p id="atlas-summary" role="status"></p>
+          <button id="atlas-watch" type="submit">出发　→</button>
+        </form>
+        <div class="walk-samples" aria-label="体验一段步行">
+          <button type="button" data-sample="BJ-061">积水潭医院回龙观院区 · 等灯</button>
+          <button type="button" data-sample="BJ-005">北京医院 · 地下通道与天桥</button>
+          <button type="button" data-sample="BJ-030">第四医学中心 · 阶梯</button>
+        </div>
+        <p class="source-line">数据来源：高德地图、Beijing-Subway-Tools</p>
+      </div>
+      <div class="city-map" id="filter-map"></div>
+      <div class="trip-geography">
+        <div id="atlas-map" class="atlas-map" role="region" aria-label="北京地铁和医院院区地图"></div>
+        <div class="trip-map-tools">
+          <button type="button" id="atlas-overview">全市视角</button>
+          <details id="trip-layers">
+            <summary>可达范围</summary>
+            <div>
+              <select id="atlas-range-mode" aria-label="地图范围">
+                <option value="samples">地铁＋步行可达院区</option>
+                <option value="walk">到院步行 15 分钟</option>
+                <option value="subway">地铁可达范围</option>
+                <option value="transit">地铁及公交可达范围</option>
+              </select>
+              <div class="atlas-limits trip-options" role="group" aria-label="出行上限">
+                <button type="button" data-limit="15">15 分</button>
+                <button type="button" data-limit="30">30 分</button>
+                <button type="button" data-limit="45">45 分</button>
+                <button type="button" data-limit="60">60 分</button>
+              </div>
+              <p id="atlas-cover-count"></p>
+              <ul id="atlas-legend" class="atlas-legend" aria-label="图例"></ul>
+              <p id="atlas-feedback" role="status"></p>
+              <p id="atlas-source"></p>
+            </div>
+          </details>
+          <button type="button" id="trip-live" hidden>高德今日路线</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey" aria-label="去医院的最后一段路" data-stage="train">
+      <canvas id="journey-canvas" aria-hidden="true"></canvas>
+      <div class="trip-film-head">
+        <a class="trip-back" href="#atlas">←　重新选择</a>
+        <span id="journey-status"></span>
+        <time id="journey-clock"></time>
+      </div>
+      <div id="trip-decision">
+        <h2 id="trip-location"></h2>
+        <p id="trip-distances"></p>
+        <div id="trip-actions" class="trip-options" role="group" aria-label="接下来怎么走？">
+          <button type="button" data-travel="walk">步行</button>
+          <button type="button" data-travel="bike">骑行</button>
+          <button type="button" data-travel="bus">换乘公交</button>
+        </div>
+        <div id="trip-estimate" aria-live="polite">
+          <p id="trip-outcome"></p>
+          <p id="trip-route"></p>
+          <p id="trip-difference"></p>
+        </div>
+        <div id="trip-reference">
+          <label for="trip-slot">换乘参考</label>
+          <select id="trip-slot-day" aria-label="参考日"><option value="weekday">周中</option><option value="weekend">周末</option></select>
+          <select id="trip-slot" aria-label="参考出站时刻"></select>
+        </div>
+        <div class="trip-options trip-decide">
+          <button type="button" id="trip-go">走一遍　→</button>
+          <a id="trip-compare" href="#crossings">看看沿途的路口　↓</a>
+        </div>
+        <p class="source-line">数据来源：高德地图</p>
+      </div>
+      <div class="trip-film-controls">
+        <button id="journey-play" type="button">播放</button>
+        <button id="journey-skip-train" type="button">跳过乘车</button>
+        <button id="journey-skip-all" type="button">直接到医院</button>
+      </div>
+    </section>
+
+    <section id="crossings" class="reel night carry" aria-label="从地铁口到院门，沿途要过几道关">
+      <div class="still">
+        <canvas id="curb-scene" aria-hidden="true"></canvas>
+        <div class="frame" id="at-the-light" data-steps="2">
+          <div class="curb-question">
+            <p>绿灯亮了，身边的人都走了。</p>
+            <h2>如果今天身体不舒服，<br>走慢一点，来得及吗？</h2>
+          </div>
+          <div class="curb-example" inert>
+            <p>从崇文门站 E 口到北京同仁医院西区，<br>是我们比较的 334 条路线中最短的一条。</p>
+            <h2>只有 <span id="short-meters"></span> 米，<br>也得过一次马路。</h2>
+            <p>离院门还剩约 <span id="curb-meters"></span> 米，要穿过东交民巷。</p>
+            <button type="button" class="walk-again" data-curb-walk>从 E 口走一遍　→</button>
+          </div>
+        </div>
+        <div id="crossing-visual" aria-hidden="true">
+          <div id="curb-map">
+            <svg viewBox="0 0 700 510" fill="none">
+              <path id="curb-trace" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" pathLength="1"/>
+              <g id="curb-start">
+                <circle r="8" stroke="currentColor" stroke-width="4" fill="#1b1a21"/>
+                <path d="M0 10V44" stroke="currentColor"/>
+                <text y="74" text-anchor="middle">崇文门站 E 口</text>
+              </g>
+              <g id="curb-finish">
+                <rect x="-13" y="-13" width="26" height="26" fill="currentColor"/>
+                <path d="M-8 0H8M0 -8V8" stroke="#1b1a21" stroke-width="4"/>
+                <text x="27" y="8">北京同仁医院西区</text>
+              </g>
+              <g id="curb-point">
+                <circle r="23" fill="currentColor" opacity=".23"/>
+                <circle r="10" fill="currentColor" stroke="#1b1a21" stroke-width="3"/>
+                <path d="M-9 9L-41 41V107H-23" stroke="currentColor" stroke-width="2"/>
+                <text x="-12" y="115">穿过东交民巷</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="frame" id="crossing-count" data-steps="3">
+          <div class="cross-copy">
+            <h2><span id="curb-total"></span> 条路线里，<br><span id="cross-count"></span> 条要穿过马路。</h2>
+            <div class="cross-captions">
+              <p>从不同地铁口走到这 65 个院区，<br>有 <b id="multi-count"></b> 条路线要用两种或三种方式过街。
+                <br>沿街直行经过支路口，不计作横穿马路。</p>
+              <p>从东单站 D 口去北京医院，<br>先上天桥，再从地面过街。</p>
+              <p>换到东单站 A、B 或 F 口，三种都得走。<br>如果坐着轮椅，这段路怎么走？</p>
+            </div>
+            <div id="cross-key"></div>
+            <div id="cross-inspector">
+              <div class="cross-pair" aria-live="polite">
+                <span id="cross-from"></span>
+                <strong id="cross-to"></strong>
+              </div>
+              <div id="cross-mini" aria-hidden="true"></div>
+              <div class="cross-footer">
+                <span id="cross-modes"></span>
+                <button type="button" class="walk-again" data-curb-walk>走一遍　→</button>
+              </div>
+            </div>
+          </div>
+          <figure id="road-stripes" aria-labelledby="cross-help">
+            <figcaption id="cross-help">每格一条路线，多色表示多种过街方式。<span>悬停查看，点击固定。</span></figcaption>
+            <div id="strip-field"></div>
+          </figure>
+        </div>
+        <div class="frame" id="lift-and-stairs">
+          <p>去解放军总医院第四医学中心，<br>慈寿寺站 C2 口有直梯通到地面。</p>
+          <h2>出站约 90 米，<br>又遇到一段阶梯。</h2>
+          <p class="takeaway">对坐轮椅的人来说，出站的直梯<br>只解决了这段路的开头。</p>
+          <button type="button" class="walk-again" data-sample="BJ-030">从 C2 口走一遍　→</button>
+        </div>
+        <div class="frame" id="bridge-walk">
+          <p>从东单站 B 口去北京医院，<br>导航给出的步行距离是 1,044 米。</p>
+          <h2>先下地下通道，<br>再上过街天桥。</h2>
+          <p class="takeaway">在意路上要爬几次楼梯的人，<br>光知道“还有一公里”够吗？</p>
+          <button type="button" class="walk-again" data-sample="BJ-005">从东单站走一遍　→</button>
+        </div>
+        <p class="source-line">数据来源：高德地图<span id="osm-credit">、© OpenStreetMap 贡献者</span><span id="lift-credit">、<a href="https://www.bjsubway.com/station/wzass/">北京地铁</a></span></p>
+      </div>
+    </section>
+
+    <section id="ending" class="night reel" aria-label="五棵松的站牌">
+      <div class="still">
+        <canvas class="street" id="end-art" aria-hidden="true"></canvas>
+        <div class="shade"></div>
+        <div class="frame" data-steps="3">
+          <h2>就医最后一公里的问题<br>究竟应该怎么解决？</h2>
+          <p data-reveal="1">我们回到故事开始的那个例子，能把东行 1 路也挪到医院门口吗？</p>
+          <p data-reveal="2">按市交通委的测算，若把 1 路移回桥东，每天停靠的车次会从 <em>285 次</em>增至 <em>440 次</em>，增加 <em>155 次</em>。</p>
+          <p data-reveal="2">要解决最后一公里的问题，不仅仅要考虑患者的需求，交通路况、拥堵程度等因素都需要综合考量。</p>
+        </div>
+        <p class="source-line">数据来源：<a href="https://item.btime.com/47eb13q0lbn99vb61a0vs6ilrl0">北京交通广播</a>、<a href="https://xinwen.bjd.com.cn/content/s6aad14bde4b0e42f8f007b4c.html">北京日报客户端</a></p>
+      </div>
+    </section>
+
+    <section class="reel night" id="window-story" aria-label="去北医三院复查">
+      <div class="still">
+        <canvas class="street" id="window-art" aria-hidden="true"></canvas>
+        <div class="shade"></div>
+        <div class="frame">
+          <h2>除了改换公交站点，<br>增加医院接驳车也是一种方式</h2>
+          <p>从西土城站 B 口北侧出发，<br>通医专线把乘客送到北医三院。</p>
+        </div>
+        <div class="frame">
+          <p>从前，王女士的父亲需要定期复查，从地铁站走到医院中途要休息好几次。</p>
+          <blockquote>“现在出了地铁就上车，下车就是医院大门，方便多了。”</blockquote>
+        </div>
+        <p class="source-line">数据来源：<a href="https://xinwen.bjd.com.cn/content/s69142f55d5de1e43099a766d.html">北京号</a></p>
+      </div>
+    </section>
+
+    <section id="method" aria-labelledby="solutions-title">
+      <div class="afterword">
+        <h2 id="solutions-title">最后这段路，<br>还可以怎么改？</h2>
+        <div class="answers">
+          <details><summary>把路接通</summary><p>地铁顺义站 D 口和顺义区域医疗中心门急诊综合楼之间，拟建一条 48.89 米的地下通道。它要跨过医院与市政道路的用地边界。截至 2026 年 12 月，<a href="https://www.bjnews.com.cn/detail/1796626126019578.html">方案已通过协同会商</a>。</p><span class="source-line">数据来源：<a href="https://www.bjnews.com.cn/detail/1796626126019578.html">新京报</a></span></details>
+          <details><summary>给需要歇脚的人接一程</summary><p>王女士陪父亲坐的北医三院通医专线，<a href="https://peking.bjd.com.cn/content/s68fb157ee4b02424b0c1fb47.html?innerId=1">2025 年 10 月 20 日开始试运行</a>。从西土城站 B 口北侧上车，环线 4 公里、8 站，约 15 分钟一班。试运行初期，日均客流约 361 人次。</p><span class="source-line">数据来源：<a href="https://xinwen.bjd.com.cn/content/s69142f55d5de1e43099a766d.html">北京号</a></span></details>
+          <details><summary>理顺院门前的路口</summary><p><a href="https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202608/t20260819_4829100.html">北京对 22 家重点医院开展交通治理</a>。天坛医院附近拓宽了樊羊路的瓶颈路段。协和医院监测 8 个出入口的流量，优化信号配时，通行效率提升 15%。友谊医院通州院区东门外天桥投用，综合治理后，周边拥堵指数从 3.72 降至 2.95。</p><span class="source-line">数据来源：<a href="https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202608/t20260819_4829100.html">北京市交通委</a></span></details>
+          <details><summary>挂上号时，就知道怎么走</summary><p><a href="https://fzxb-app.bjd.com.cn/content/s695c1092e4b0cd719e9bb08c.html">通州区政协委员曹健建议</a>，挂号成功后，就把公共交通方案推给患者。对开场的两位患者来说，关键信息只有一句话。</p><p>“1 路往东，请到五棵松桥西站候车。”</p><span class="source-line">数据来源：<a href="https://fzxb-app.bjd.com.cn/content/s695c1092e4b0cd719e9bb08c.html">北京城市副中心报</a></span></details>
+          <details id="sources"><summary>数据与出处</summary>
+            <p>五棵松返程据<a href="https://item.btime.com/47eb13q0lbn99vb61a0vs6ilrl0">北京交通广播</a>，站台车次为 2026 年 3 月报道中的测算。<a href="https://xinwen.bjd.com.cn/content/s6aad14bde4b0e42f8f007b4c.html">五棵松站接驳优化</a>、<a href="https://xinwen.bjd.com.cn/content/s69142f55d5de1e43099a766d.html">北医三院通医专线采访</a>、<a href="https://fzxb-app.bjd.com.cn/content/s695c1092e4b0cd719e9bb08c.html">城市副中心接驳调研</a>。</p>
+            <p>2026 年 12 月，我们用高德地图查询了 65 个三甲医院样本院区的路线。跨院区比较时，每个院区选定一个地铁出口。北京友谊医院通州院区选用通州北关站 A 西北口，路线于 12 月 21 日补采，23:30 的换乘方案因运营时间存疑未纳入。沿途设施另取同站有编号的 334 组出口至院区的步行路线，按高德导航步骤中的道路类型统计，每条路线同类标记只计一次。未标记的设施可能实际存在。直梯位置来自<a href="https://www.bjsubway.com/station/wzass/">北京地铁无障碍设施表</a>。像素街景与等灯是情景模拟，暂停不计入规划时间。到院点含院门、导航入口和地址点。公交下车后步行对照取已收录且成功的站位中步行距离最短的一处。步行不含站内及院内路程。</p>
+            <p>高德换乘规划取 2026 年 12 月 22 日、26 日各 18 个时刻。2,340 组查询中，2,079 组有可比方案，覆盖 59 个院区。仅保留普通公交和无轨电车方案，剔除运营时间存疑、步行距离前后相差超过 1 米的记录，取预计用时最短的一条。</p>
+            <p>公交步行对照取自 247 组院区和站名记录中成功规划的 239 组。根据北京市交通委的站序和高德线路，配对了 713 组同名双向站位。地铁行程按高德规划或 <a href="https://github.com/Mick235711/Beijing-Subway-Tools">Beijing-Subway-Tools 社区时刻表</a>估算，站内出站时间另计。北京街道底图采用 <a href="https://download.geofabrik.de/asia/china/beijing.html">Geofabrik 北京路网</a>，数据截至 2026 年 12 月 19 日。© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap 贡献者</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>。</p>
+            <p>过街点由 OpenStreetMap 的行人过街节点与 65 条指定出口步行轨迹匹配。友谊医院通州院区采用 12 月 21 日下载的北京路网。统计普通道路上距规划线 10 米以内的节点，剔除立交、快速路、轨道以及靠近路线两端或桥隧等路段 15 米以内的点。每条路线只计一次。邻近过街点不等于必须横穿道路。对照同站不同出口时，按 334 条路线的高德导航步骤统计阶梯、天桥和地下通道，重合的路线只计一次。</p>
+            <p>人口范围来自 <a href="https://openrouteservice.org/">openrouteservice</a>，以院区到达点为终点，步行 900 秒。按 <a href="https://doi.org/10.5258/SOTON/WP00839">WorldPop 2026 北京人口格网</a>中心点统计，重叠格只计一次。比例以同一份格网的全市估计人口 2,205.04 万人为分母。WorldPop R2025A v1 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。</p>
+            <p>出行方式占比据北京交通发展研究院《2026 北京市交通发展年度报告》第 42 页，统计范围为 2025 年中心城区工作日的全部出行。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="homeward" class="night" aria-labelledby="home-title">
+      <canvas id="home-art" aria-hidden="true"></canvas>
+      <div class="home-copy">
+        <h2 id="home-title">一条就医路，<br>要让走得最慢的人也能走完。</h2>
+        <p>让拄拐的人能在一次绿灯里走过马路，<br>让坐轮椅的人出了直梯，一路能到院门。<br>也让看完病的人，找得到回家的那班车。</p>
+      </div>
+      <nav><a href="#top">回到开场 ↑</a><a href="#atlas">再走一次</a><a href="#atlas" id="all-campuses">查看 65 个院区</a></nav>
+    </section>
+  </main>
+</body>
+</html>

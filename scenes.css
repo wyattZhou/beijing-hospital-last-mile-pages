@@ -1,0 +1,228 @@
+/* Alternating street / paper spreads. The figures occupy a stable right-hand column. */
+#green .still{background:var(--paper)}
+#green .frame{max-width:39vw}
+#green .meters{color:var(--signal);font-size:clamp(94px,min(10vw,18vh),188px)}
+.mode-list dt:before{content:"";display:inline-block;width:.68em;height:.68em;margin-right:.7em;background:var(--signal);border-radius:1px}
+.mode-list div:nth-child(2) dt:before {background:#405e70}
+.mode-list div:nth-child(3) dt:before {background:#9b8068}
+.mode-list div:nth-child(4) dt:before {background:#d7d0c6}
+.frame h2.meters{font:670 clamp(90px,min(10vw,18vh),184px)/1.05 var(--display-font);letter-spacing:-.012em;color:var(--cream);margin-left:-.048em;font-variant-numeric:tabular-nums}
+.meters small{font:500 .19em/1 var(--sans);letter-spacing:0;margin-left:.45em}
+.frame .accent,.frame h2.accent{color:var(--ember)}
+#walk-story .frame,#both-sides .frame {max-width:37vw}
+@media(min-width:960px){#walk-story .frame{width:36vw}}
+#walk-story .still{background:radial-gradient(ellipse at 78% 40%,#312329,transparent 66%),var(--night)}
+#opening-route{opacity:calc(1 - var(--final,0));transform:translateX(calc(-7% * var(--final,0))) scale(calc(1 - .15 * var(--final,0)));transform-origin:72% 46%}
+.diagram{position:absolute;margin:0;left:46%;width:47%;top:50%;transform:translateY(-50%);text-align:left;font-variant-numeric:tabular-nums}
+.diagram svg{width:100%;height:auto;display:block;overflow:visible;font-family:var(--sans)}
+.diagram figcaption{font-size:clamp(13px,1.08vw,20px);color:inherit;line-height:1.65}
+#pair-chart{opacity:var(--plot-out,1)}
+.distance-diagram{opacity:calc(var(--final,0) * var(--plot-out,1));transform:translateY(-50%) translateX(calc(8% - 8% * var(--final,0)));text-align:center}
+.distance-diagram svg{margin:2vh auto 0;max-height:56vh}
+.distance-diagram figcaption{color:var(--cream);min-height:3.3em}
+.distance-diagram figcaption b{color:var(--ember)}
+#distance-plot .axis-label{font-size:15px;fill:#ccbeb2}
+#distance-plot circle{cursor:crosshair}
+#distance-plot .track{stroke:#93847b;stroke-width:.9;opacity:.46}
+#distance-plot .guide{stroke:#ff957e;stroke-dasharray:4 5;stroke-width:1.4}
+#distance-plot .label{fill:#ff947b;font-weight:600;font-size:18px}
+#distance-answer b{color:var(--ember);font-size:1.23em}
+.distance-control{width:min(30vw,450px);margin-top:1vh}
+.distance-control label{display:flex;justify-content:space-between;font-weight:520;font-size:clamp(15px,1.25vw,22px)}
+.distance-control input{margin-top:12px;accent-color:var(--ember);padding:0;cursor:ew-resize;background:transparent}
+#last-walk{background:transparent}
+#last-walk .walk-dots .dot-grid{transform:scale(calc(.84 + .16 * var(--arrive,1)))}
+#last-walk .frame{width:100%;max-width:none;left:0;padding-left:var(--edge);padding-right:54%}
+#last-walk .frame>h2{font-size:clamp(35px,min(3.75vw,7.2vh),80px)}
+#last-walk .diagram{left:51%;width:40%}
+#last-walk .frame.is-on .diagram{animation:slideChart .62s var(--lift) both}
+@keyframes slideChart{from{transform:translate(5%,-50%)}to{transform:translate(0,-50%)}}
+#last-walk .walk-dots{opacity:var(--arrive,1);width:min(39vw,70vh);left:70%;transform:translate(-50%,-50%)}
+#last-walk .frame.is-on .walk-dots {animation:none}
+.row-label{display:flex;align-items:baseline;justify-content:space-between;gap:14px;line-height:1.4;font:560 clamp(15px,1.34vw,25px)/1.45 var(--sans)}
+.row-label>span{font:640 clamp(21px,2.2vw,45px)/1.2 var(--display-font);letter-spacing:-.03em}
+.row-label>span small{font-size:.54em;font-weight:450;letter-spacing:0}
+.walk-dots>div+div{margin-top:3vh}
+.dot-grid{display:grid;grid-template-columns:repeat(13,1fr);gap:0;margin-top:1.4vh}
+.dot-grid :is(i,button){display:grid;place-items:center;background:none;padding:0;border:0;aspect-ratio:1}
+.dot-grid :is(i,button)::before {content:'';width:62%;aspect-ratio:1;border-radius:50%;background:transparent;border:1.5px solid #bfb6a7;transform:scale(.72);transition:background-color .22s var(--delay,0s),transform .29s var(--lift) var(--delay,0s)}
+.dot-grid .hit::before{background:var(--signal);border-color:transparent;transform:scale(1)}
+.dot-grid button.picked::before{outline:2px solid var(--ink);outline-offset:3px}
+.dot-grid button:hover::before{transform:scale(1.12)}
+#stop-grid .hit::before{background:#405e70}
+#rail-total{color:var(--signal)}
+#stop-total{color:#405e70}
+#dot-label{margin-top:2vh;min-height:3.3em;line-height:1.65;text-align:center}
+#dot-label span{color:var(--muted)}
+.time-figure .row-label{align-items:center}
+.time-figure .rail-time,.time-figure .bus-time{display:grid;grid-template-columns:1fr auto;gap:1.5vh;margin:5vh 0;font-size:clamp(16px,1.35vw,25px)}
+.time-figure i{grid-column:1/-1;height:9px;background:var(--line);border-radius:2px;overflow:hidden}
+.time-figure i::before{content:'';display:block;background:var(--signal);height:100%;transform:scaleX(var(--length));transform-origin:left;transition:transform .72s var(--lift)}
+.time-figure .bus-time i::before{background:#405e70}
+.frame:not(.is-on) .time-figure i::before{transform:scaleX(.01)}
+#time-delta{font-weight:620;font-size:clamp(19px,1.8vw,36px);letter-spacing:-.02em}
+#pair-route{max-height:67vh}
+#pair-route text{font:550 16px var(--sans);fill:var(--cream)}
+#detail{position:relative}
+@media (min-width:741px) and (max-width:1020px) {
+  .frame p{font-size:16px}
+  #last-walk .frame>h2{font-size:3.7vw}
+  .row-label{font-size:14px}
+}
+@media (max-width:740px){
+  #green .frame,#walk-story .frame,#both-sides .frame,#last-walk .frame {justify-content:flex-start;padding-top:6vh;max-width:100%;gap:12px}
+  #last-walk .frame{padding-right:var(--edge)}
+  #green .meters,#walk-story h2.meters{font-size:10vh}
+  #green .frame h2:not(.meters),#last-walk .frame>h2{font-size:27px}
+  #green .frame h2 br{display:none}
+  .diagram,#last-walk .diagram{left:6%;width:88%;top:66%}
+  .diagram svg{max-height:32vh}
+  .distance-control{width:80vw;margin:0}
+  .distance-diagram svg{margin-top:0}
+  #last-walk .walk-dots{width:min(70vw,42vh);left:50%}
+  .walk-dots .row-label{font-size:12px}
+  .flat-toggle button{font-size:13px;padding:.46em .9em}
+  .time-figure .rail-time,.time-figure .bus-time{margin:2vh 0}
+}
+
+#top .crossing text{font:560 19px var(--sans)}
+#pair-route text,#top .crossing text{paint-order:stroke;stroke:#17171be0;stroke-width:5;stroke-linejoin:round}
+#top .crossing image{opacity:.92}
+#top .crossing .route-dash{stroke-dasharray:.016 .009;stroke-dashoffset:calc(.1 * (1 - var(--final,0)))}
+
+#green .crowd-chart{position:absolute;left:45%;top:49%;transform:translateY(-50%);width:min(39vw,76svh);aspect-ratio:1}
+#green canvas{display:block;width:100%;height:100%}
+#green .green-summary>p{font-size:min(1.72vw,3.2svh);line-height:1.65}
+#green .green-summary .green-trips{font-size:min(2.18vw,4svh);font-weight:600}
+#green .green-trips em{color:var(--signal);font-weight:700}
+#green:not([data-beat="2"]) .green-summary .green-trips{visibility:hidden;animation:none}
+#green[data-beat="2"] .green-summary .green-trips{animation-delay:0s}
+#green .mode-list{left:103%;margin:0;padding:0;width:13vw;font:500 min(1.24vw,2.35svh)/1.3 var(--sans);font-variant-numeric:tabular-nums;opacity:calc(1 - var(--out,0)*3)}
+#green .mode-list:not(.is-on){opacity:0}
+#green .mode-list div{position:absolute;translate:0 -50%;white-space:nowrap}
+#green .mode-list div:nth-child(1){top:7%}
+#green .mode-list div:nth-child(2){top:20%}
+#green .mode-list div:nth-child(3){top:50%}
+#green .mode-list div:nth-child(4){top:88%}
+#green .mode-list dd{margin:0 0 0 1.38em;font-weight:650}
+@media(max-width:740px) and (orientation:portrait){
+ #green .green-summary{padding-top:5svh;gap:1.1svh}
+ #green .green-summary>p{font-size:min(4.2vw,2.35svh)}
+ #green .green-summary .green-trips{font-size:min(5vw,2.8svh)}
+ #green .meters{font-size:8svh}
+ #green .crowd-chart{left:4%;top:64%;width:min(65vw,48svh)}
+ #green .mode-list{width:26vw;font-size:min(3.15vw,2svh)}
+ #green .source-line{font-size:11px}
+}
+
+/* Shared palette for the approach to the hospital. */
+#green,#last-walk,#atlas{
+ --ink:#fff0df;--paper:#17171b;--muted:#c9bdb4;--signal:#ff866d;--line:#50494b;
+ --action:var(--signal);--bus:#87c9ea;color:var(--ink)
+}
+#green .mode-list div:nth-child(2) dt:before,#last-walk #stop-grid .hit:before,#last-walk .bus-time i:before{background:var(--bus)}
+#green .mode-list div:nth-child(3) dt:before{background:#bd9e83}
+#green .mode-list div:nth-child(4) dt:before{background:#706d77}
+#green #trip-question p{max-width:21em}
+#last-walk .key-bus,#last-walk #stop-total{color:var(--bus)}
+#last-walk #time-delta{color:var(--cream)}
+#last-walk .forward{color:var(--night)}
+#last-walk .forward:hover{background:#ffb29c}
+#distance-scene b{color:var(--ember)}
+#distance-scene p{font-size:min(1.55vw,2.8svh);line-height:1.6}
+#distance-caption{display:block;font-weight:650;margin-bottom:.35em;color:var(--cream)}
+.distance-diagram figcaption{color:#cbbeb5;max-width:38em;margin:auto;text-wrap:pretty}
+#atlas{background:#17171b;color-scheme:dark}
+#atlas :is(input,select,button,summary),#atlas input[type=search]{border-color:#706568}
+#atlas .trip-list,#atlas #trip-layers>div,#atlas .trip-map-tools :is(button,select,summary),#atlas .leaflet-control-zoom a,#atlas select option{background-color:#2a282f;color:var(--ink)}
+#atlas .trip-list [aria-selected=true],#atlas .trip-list [role=option]:hover,#atlas .trip-map-tools :is(button,select,summary):hover,#atlas :is(button,select,input):hover{background-color:#423b40}
+#atlas [aria-pressed=true],#atlas .trip-map-tools button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#atlas #atlas-watch{color:var(--night)}
+#atlas #atlas-watch:not(:disabled):hover,#atlas [aria-pressed=true]:hover,#atlas .trip-map-tools button[aria-pressed=true]:hover{background:#ffac91;color:#17171b}
+#atlas #atlas-map,#atlas .atlas-surface.leaflet-container{background:#1c1b22}
+#atlas .atlas-streets{filter:invert(1) hue-rotate(180deg) brightness(.79) contrast(.89)}
+#atlas .trip-map-caption{color:var(--cream);text-shadow:0 0 3px #111,0 0 6px #111,0 0 9px #111}
+#atlas .trip-map-caption.is-exit{color:var(--ember)}
+@media(max-width:740px){
+ #green .frame{width:88vw}
+ #walk-story #distance-scene,#last-walk .frame{padding-top:3svh;gap:1svh}
+ #distance-scene h2,#last-walk .frame>h2{font-size:min(6.7vw,3.45svh)}
+ #distance-scene h2 br,#last-walk .frame>h2 br{display:none}
+ #distance-scene p,#last-walk .frame>p,#last-walk .frame>.dot-guide{font-size:min(3.55vw,1.85svh);line-height:1.48}
+ #distance-scene{width:89vw}
+ #distance-answer br{display:none}
+ #distance-scene .distance-control input{margin-top:3px}
+ #walk-story .distance-diagram{top:66%}
+ #walk-story .distance-diagram svg{max-height:27svh}
+ #walk-story .distance-diagram figcaption,#last-walk #dot-label{font-size:min(3.25vw,1.65svh);line-height:1.45}
+ #last-walk .walk-dots{width:min(68vw,34svh);top:69%}
+ #last-walk .walk-dots>div+div,#last-walk .dot-grid,#last-walk #dot-label{margin-top:1svh}
+ #last-walk .time-figure{top:68%}
+ #last-walk .forward{padding:.5em 1em}
+}
+
+#tiantan-copy b{font-size:1.2em;color:var(--ember);white-space:nowrap}
+#tiantan-copy span{white-space:nowrap}
+#main .frame [data-reveal]{transition:opacity .4s;animation:none}
+#main .frame [data-reveal]:not(.revealed){opacity:0;visibility:hidden}
+#last-walk #time-choice{gap:1.7svh}
+#last-walk #walk-dots-scene h2{font-size:min(3.28vw,6vh)}
+#transfer-map{display:block;width:100%;height:48svh;margin-bottom:.6vh}
+#transfer-finding{font-weight:600}
+#time-choice .time-figure{font-size:clamp(14px,min(1.24vw,2.3svh),21px)}
+#time-choice :is(.rail-time,.bus-time,#time-delta,#transfer-map){font-size:inherit}
+#time-choice .time-figure i{height:6px}
+#time-choice #time-switch button{font-size:.9em;padding:.45em .85em}
+.time-figure .row-label{justify-content:flex-end}
+.time-figure .rail-time,.time-figure .bus-time{margin:1.3svh 0;gap:.55svh}
+@media(max-width:759px){
+ #walk-story #tiantan-copy{padding-top:4svh;width:88vw;gap:1svh}
+ #tiantan-copy p{font-size:min(3.8vw,1.9svh);line-height:1.5}
+ #last-walk #walk-dots-scene h2{font-size:min(6.7vw,3.45svh)}
+ #last-walk #time-choice{gap:.65svh}
+ #last-walk .time-figure{top:70%}
+ #transfer-map{height:24svh}
+ .time-figure .rail-time,.time-figure .bus-time{margin:1svh 0;font-size:14px}
+ #last-walk #time-delta{font-size:14px}
+}
+
+/* Show the question with the straight-line plot, then reveal the comparison. */
+#walk-story #distance-scene{gap:2.6svh}
+#distance-scene h2{display:grid;width:100%;font-size:min(3.5vw,6.1svh);transition:translate .65s var(--lift)}
+#distance-scene p{font-size:min(1.46vw,2.55svh);line-height:1.65}
+#distance-scene b{white-space:nowrap}
+#distance-scene h2 span{grid-area:1/1;align-self:center}
+#distance-scene :where(.distance-question,.distance-result,.distance-control,#distance-answer){
+  transition:opacity .4s .15s,visibility 0s .15s,translate .52s var(--lift) .15s;
+}
+#distance-answer{min-height:3.5em}
+#walk-story[data-beat="0"] .distance-diagram{opacity:var(--ink-alpha,1)}
+#walk-story.comparing #distance-answer{animation:read-after .44s .36s var(--lift) backwards}
+#walk-story:not(.comparing) :is(.distance-result,.distance-control,#distance-answer),
+#walk-story.comparing .distance-question{
+  visibility:hidden;opacity:0;translate:0 10px;pointer-events:none;
+  transition:opacity .16s,visibility 0s .16s;
+}
+#walk-story .distance-diagram svg{max-height:54svh}
+#walk-story .diagram figcaption{font-size:min(1.08vw,1.95svh);line-height:1.55;min-height:5em}
+@media(min-width:760px){
+  #walk-story:not(.comparing) #distance-scene h2{translate:0 18svh}
+  /* The route canvas starts drawing the street layer at 43% of its width. */
+  #walk-story #tiantan-copy{width:calc(40vw - var(--edge));gap:2.6svh}
+  #walk-story #tiantan-copy p{font-size:min(1.46vw,2.55svh);text-wrap:balance}
+}
+@media(min-width:1720px){
+  /* The artwork is anchored to the viewport, including at desktop zoom-out. */
+  #green #trip-question,#walk-story{
+    --edge:clamp(7vw,(100vw - 1480px)/2,9vw)
+  }
+}
+@media(max-width:759px){
+ #walk-story #distance-scene{gap:.9svh;padding-top:3svh}
+ #distance-scene h2{font-size:min(6vw,3svh)}
+ #distance-scene p{font-size:min(3.35vw,1.65svh);line-height:1.4}
+ #distance-scene .distance-control{margin:0}
+ #walk-story .distance-diagram{top:68%}
+ #walk-story .distance-diagram svg{max-height:26svh}
+ #walk-story .diagram figcaption{font-size:min(3vw,1.36svh);line-height:1.3}
+}
